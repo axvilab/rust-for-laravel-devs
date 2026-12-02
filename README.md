@@ -1,6 +1,6 @@
 # Rust for Laravel Developers — companion code
 
-Code for the book **"Rust for Laravel Developers"** (Ukrainian edition: **"Rust для Laravel-розробника"**) by Vitaly Ax.
+Code for the book **"Rust for Laravel Developers"** by Vitaly Ax.
 
 Every code sample from the book is here, and all of it compiles and passes its tests. If the text and the repository ever disagree, trust the repository: `./scripts/check.sh` runs every check in Docker (fmt, clippy, tests with Postgres, `broken/`, release build, audit, docker build).
 
@@ -170,25 +170,3 @@ After switching, add `ENV SQLX_OFFLINE=true` before `cargo build` in the `Docker
 ## Versions
 
 Rust 1.97, edition 2024. Minimum Rust version: 1.88 for the chapters (let chains in chapter 2), 1.94 for `orders-api` (because of sqlx 0.9). Chapters 12, 16 and 17 use the same versions of tokio, axum, serde, thiserror and anyhow (plus toml 0.9) as orders-api. Chapter 16g adds tower 0.5, tower-http 0.7.1, axum-extra 0.12, tower-sessions 0.15, tower_governor 0.8 and tokio-tungstenite 0.29 (tests), on the same axum 0.8.9 and sqlx 0.9.0. orders-api dependencies: axum 0.8.9, tokio 1.54, sqlx 0.9.0, tower-http 0.7.1, validator 0.21, jsonwebtoken 11.1 (`aws_lc_rs` backend), argon2 0.6, thiserror 2, serde 1, tracing-subscriber 0.3. Exact versions are pinned in `Cargo.lock`.
-
-## Українською
-
-Це код до книги **«Rust для Laravel-розробника»** (Vitaly Ax): усі приклади з тексту, розв'язки вправ «Спробуй» і наскрізний проєкт `orders-api` (сервіс замовлень на Axum + sqlx + Postgres). Усе компілюється й проходить тести: `./scripts/check.sh` запускає всі перевірки в Docker. Коментарі в коді англійською, бо репозиторій спільний для обох видань книги. Ліцензія — MIT.
-
-Запуск через Docker, без Rust на машині (з кореня репозиторію):
-
-```bash
-docker run --rm -v "$PWD":/w -w /w rust:1-bookworm cargo run -p ch01-basics --example 01-hello
-
-cd orders-api
-docker compose up --build        # API + Postgres → http://localhost:3000
-docker compose run --rm dev      # тести всередині rust:1-bookworm
-```
-
-У `chapters/NN-*/broken/` лежить код, який книга показує як помилку компіляції. Перевірка: `./scripts/check-broken.sh`.
-
-| Розділ книги | Файл | Код |
-|---|---|---|
-| 1–17 | `NN-назва` | `chapters/NN-назва` (таблиця вище) |
-| Проєкт, 16b–16f | `16b-project` … `16f-deploy` | `orders-api/` |
-| Axum глибше: шари, cookie, файли і реальний час | `16g-axum-deeper` | `chapters/16g-axum-deeper` |
