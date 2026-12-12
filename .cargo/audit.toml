@@ -1,0 +1,5 @@
+[advisories]
+# libsqlite3-sys: SQLite before 3.54 can return stale memory when it opens a database together
+# with a crafted -wal file from someone else. The examples only open databases they create
+# themselves, and sqlx 0.9 still pins libsqlite3-sys 0.37. Drop this once sqlx allows 0.39.
+ignore = ["RUSTSEC-2026-0459"]
