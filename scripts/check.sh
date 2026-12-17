@@ -51,6 +51,7 @@ run "clippy"        in_rust "cargo clippy --workspace --all-targets -- -D warnin
 run "test"          in_rust "cargo test --workspace"
 run "broken"        in_rust "./scripts/check-broken.sh"
 run "release build" in_rust "cargo build --workspace --release"
+run "laravel"       in_rust "cd orders-laravel && cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings && cargo test --locked"
 run "audit"         in_rust "cargo install cargo-audit --locked -q 2>/dev/null; cargo audit"
 run "docker build"  docker build -q -f orders-api/Dockerfile -t orders-api:check .
 docker rmi orders-api:check >/dev/null 2>&1

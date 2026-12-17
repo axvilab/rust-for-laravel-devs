@@ -13,6 +13,7 @@ Cargo.toml            Cargo workspace: orders-api and one crate per chapter
 chapters/NN-*/        a chapter crate: examples/ (runnable), broken/ (intentionally does not compile)
                       16g-axum-deeper also has src/ (one module per topic) and tests/
 orders-api/           the end-to-end project: an orders microservice (chapters 16b–16f)
+orders-laravel/       two actions of the same service on Laravel Rust (chapter 24)
 scripts/              check.sh — all checks in Docker; check-broken.sh — verifies broken/;
                       gen-chapter-readmes.py — chapter READMEs
 .github/workflows/    CI: fmt, clippy -D warnings, tests with Postgres, broken/, release build, audit, docker
@@ -54,6 +55,16 @@ An orders microservice on Axum 0.8 + sqlx + Postgres:
 - **validation**: `validator` plus a custom `ValidatedJson<T>` extractor (422 with a list of fields), pagination `Page<T>` with `meta`;
 - **operations**: config via `envy`/`dotenvy`, `tracing` (pretty or JSON), graceful shutdown, `/health` and `/ready`, migrations embedded in the binary;
 - **deployment**: a multi-stage `Dockerfile` (cargo-chef for dependency caching → `distroless/cc`), `docker-compose.yml` with Postgres.
+
+### `orders-laravel`
+
+Creating and paying for an order again, this time on Laravel Rust 0.4: a model, a policy, validated input, an error with its own status, a bearer-token guard and tests. It needs Rust 1.99 and has its own `Cargo.lock`, so it isn't a member of the workspace.
+
+```bash
+cd orders-api && docker compose up -d db    # the same Postgres
+cd ../orders-laravel && cp .env.example .env
+cargo test
+```
 
 ## Running with Docker (no Rust on the host)
 
