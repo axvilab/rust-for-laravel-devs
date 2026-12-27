@@ -7,6 +7,9 @@ description = "Orders microservice — the end-to-end project from the book \"Ru
 license.workspace = true
 publish = false
 
+# Its own lints: the dead_code exception of the chapter crates is not for a real project
+[lints]
+
 [dependencies]
 anyhow = "1.0.104"
 argon2 = "0.6.0"

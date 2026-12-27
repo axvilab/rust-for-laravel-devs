@@ -54,5 +54,5 @@ rustc --edition 2024 chapters/16-async/broken/02-async-main-without-runtime.rs  
 | File | What it shows | Expected error |
 |---|---|---|
 | [`02-async-main-without-runtime.rs`](broken/02-async-main-without-runtime.rs) | `async fn main` without `#[tokio::main]` | error[E0752]: `main` function is not allowed to be `async` |
-| [`10-drop-guard-does-not-help.rs`](broken/10-drop-guard-does-not-help.rs) | The trap: `drop(guard)` before `.await` does NOT help (still true on Rust 1.97) | error: future cannot be sent between threads safely |
+| [`10-drop-guard-does-not-help.rs`](broken/10-drop-guard-does-not-help.rs) | The trap: `drop(guard)` before `.await` does NOT help (still true on Rust 1.101) | error: future cannot be sent between threads safely |
 | [`10-std-mutex-across-await.rs`](broken/10-std-mutex-across-await.rs) | A `std::sync::MutexGuard` alive across `.await` — the future is no longer `Send` | error: future cannot be sent between threads safely |

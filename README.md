@@ -36,7 +36,7 @@ Code that the book shows as a compile error lives in `broken/`, which Cargo does
 
 ### `chapters/16g-axum-deeper`
 
-The "Axum, deeper" chapter is a library crate: each topic is a module in `src/` with functions that build a `Router` (`layers`, `limits`, `cookies`, `sessions`, `pg_store`, `files`, `uploads`, `realtime`, `extractors`). The same routers are served by `examples/` and tested in `tests/` — through `tower::ServiceExt::oneshot`, and through a real TCP server for SSE and WebSockets. `tests/pg_store.rs` (a Postgres session store for tower-sessions 0.15 on sqlx 0.9) needs `DATABASE_URL`, like the `orders-api` tests.
+The "Axum, deeper" chapter is a library crate: each topic is a module in `src/` with functions that build a `Router` (`layers`, `limits`, `cookies`, `sessions`, `pg_store`, `files`, `uploads`, `realtime`, `extractors`). The same routers are served by `examples/` and tested in `tests/` — through `tower::ServiceExt::oneshot`, and through a real TCP server for SSE and WebSockets. `tests/pg_store.rs` (a hand-written Postgres session store for tower-sessions 0.15 on sqlx 0.9) and `tests/sqlx_store.rs` (the ready one, `tower-sessions-sqlx-store` 0.16) need `DATABASE_URL`, like the `orders-api` tests.
 
 ```bash
 cargo run -p ch16g-axum-deeper --example 03-tower-http-stack   # then: curl -si localhost:3000/report
@@ -58,7 +58,7 @@ An orders microservice on Axum 0.8 + sqlx + Postgres:
 
 ### `orders-laravel`
 
-Creating and paying for an order again, this time on Laravel Rust 0.4: a model, a policy, validated input, an error with its own status, a bearer-token guard and tests. It needs Rust 1.99 and has its own `Cargo.lock`, so it isn't a member of the workspace.
+Creating and paying for an order again, this time on Laravel Rust 0.7: a model, a policy, validated input, an error with its own status, a bearer-token guard and tests. `broken/` holds the mistakes a Laravel developer makes first, `tests/bridges.rs` shows a trait, an error type and two queries at once in framework code. It needs Rust 1.99 and has its own `Cargo.lock`, so it isn't a member of the workspace.
 
 ```bash
 cd orders-api && docker compose up -d db    # the same Postgres
@@ -177,7 +177,8 @@ After switching, add `ENV SQLX_OFFLINE=true` before `cargo build` in the `Docker
 | Deployment: a single binary instead of Forge | `16f-deploy` | [`config.rs`](orders-api/src/config.rs), [`Dockerfile`](orders-api/Dockerfile), [`docker-compose.yml`](orders-api/docker-compose.yml), [`ci.yml`](.github/workflows/ci.yml) |
 | Axum, deeper: layers, cookies, files and real time | `16g-axum-deeper` | [`chapters/16g-axum-deeper`](chapters/16g-axum-deeper) |
 | 17. Tests, macros, and what's next | `17-tests` | [`chapters/17-tests`](chapters/17-tests), [`orders-api/tests/`](orders-api/tests) |
+| 10 compiler errors every Laravel developer meets | `18-compiler-errors` | [`chapters/18-compiler-errors`](chapters/18-compiler-errors), [`orders-laravel/broken/`](orders-laravel/broken) |
 
 ## Versions
 
-Rust 1.97, edition 2024. Minimum Rust version: 1.88 for the chapters (let chains in chapter 2), 1.94 for `orders-api` (because of sqlx 0.9). Chapters 12, 16 and 17 use the same versions of tokio, axum, serde, thiserror and anyhow (plus toml 0.9) as orders-api. Chapter 16g adds tower 0.5, tower-http 0.7.1, axum-extra 0.12, tower-sessions 0.15, tower_governor 0.8 and tokio-tungstenite 0.29 (tests), on the same axum 0.8.9 and sqlx 0.9.0. orders-api dependencies: axum 0.8.9, tokio 1.54, sqlx 0.9.0, tower-http 0.7.1, validator 0.21, jsonwebtoken 11.1 (`aws_lc_rs` backend), argon2 0.6, thiserror 2, serde 1, tracing-subscriber 0.3. Exact versions are pinned in `Cargo.lock`.
+Rust 1.101, edition 2024. Minimum Rust version: 1.88 for the chapters (let chains in chapter 2), 1.94 for `orders-api` (because of sqlx 0.9). Chapters 12, 16 and 17 use the same versions of tokio, axum, serde, thiserror and anyhow (plus toml 0.9) as orders-api. Chapter 16g adds tower 0.5, tower-http 0.7.1, axum-extra 0.12, tower-sessions 0.15, tower-sessions-sqlx-store 0.16, tower_governor 0.8 and tokio-tungstenite 0.29 (tests), on the same axum 0.8.9 and sqlx 0.9.0. orders-api dependencies: axum 0.8.9, tokio 1.54, sqlx 0.9.0, tower-http 0.7.1, validator 0.21, jsonwebtoken 11.1 (`aws_lc_rs` backend), argon2 0.6, thiserror 2, serde 1, tracing-subscriber 0.3. Exact versions are pinned in `Cargo.lock`.

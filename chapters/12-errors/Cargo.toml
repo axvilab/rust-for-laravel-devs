@@ -10,7 +10,8 @@ description = "Examples for chapter 12 of the book \"Rust for Laravel Developers
 [lints]
 workspace = true
 
-[dependencies]
+# Only the examples use them
+[dev-dependencies]
 anyhow.workspace = true
 serde.workspace = true
 thiserror.workspace = true

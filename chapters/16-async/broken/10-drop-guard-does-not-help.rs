@@ -1,4 +1,4 @@
-//! The trap: `drop(guard)` before `.await` does NOT help (still true on Rust 1.97)
+//! The trap: `drop(guard)` before `.await` does NOT help (still true on Rust 1.101)
 //!
 //! DOES NOT COMPILE — on purpose.
 //! Expected error: error: future cannot be sent between threads safely

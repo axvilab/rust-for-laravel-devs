@@ -88,6 +88,8 @@ impl TryFrom<String> for Email {
     }
 }
 
+// Clippy suggests `FromStr` here; a second `TryFrom` keeps one way to make an email.
+#[allow(clippy::try_from_instead_of_from_str)]
 impl TryFrom<&str> for Email {
     type Error = DomainError;
 
