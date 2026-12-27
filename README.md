@@ -58,7 +58,7 @@ An orders microservice on Axum 0.8 + sqlx + Postgres:
 
 ### `orders-laravel`
 
-Creating and paying for an order again, this time on Laravel Rust 0.7: a model, a policy, validated input, an error with its own status, a bearer-token guard and tests. `broken/` holds the mistakes a Laravel developer makes first, `tests/bridges.rs` shows a trait, an error type and two queries at once in framework code. It needs Rust 1.99 and has its own `Cargo.lock`, so it isn't a member of the workspace.
+Creating and paying for an order again, this time on Laravel Rust 0.7: a model, a policy, validated input, an error with its own status, personal access tokens and tests. `broken/` holds the mistakes a Laravel developer makes first, `tests/bridges.rs` shows a trait, an error type and two queries at once in framework code. It needs Rust 1.99 and has its own `Cargo.lock`, so it isn't a member of the workspace.
 
 ```bash
 cd orders-api && docker compose up -d db    # the same Postgres

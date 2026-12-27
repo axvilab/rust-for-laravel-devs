@@ -11,11 +11,9 @@ publish = false
 name = "app"
 
 [dependencies]
-hex = "0.4"
 laravel-rust = { version = "0.7", default-features = false, features = ["database-postgres"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-sha2 = "0.10"
 thiserror = "2"
 
 # Its own workspace: needs a newer Rust than the rest of the repository

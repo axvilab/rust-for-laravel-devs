@@ -11,6 +11,7 @@ pub fn configure() -> ApplicationBuilder {
         .with_migrations(migrations())
         .with_auth(|auth, _| {
             auth.session::<model::Users<User>>();
+            auth.tokens();
         })
         .with_routing(|routing, _| {
             routing.api(routes::api::routes).health("/up");

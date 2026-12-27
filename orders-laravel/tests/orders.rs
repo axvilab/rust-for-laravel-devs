@@ -1,5 +1,5 @@
-use app::http::guards::ApiTokens;
 use app::models::{Order, OrderStatus, User};
+use laravel::auth::PersonalAccessToken;
 use laravel::testing::prelude::*;
 
 fn body() -> serde_json::Value {
@@ -82,13 +82,11 @@ async fn a_guest_is_refused(app: Application) {
 
 #[laravel::test]
 async fn a_token_signs_in(app: Application) -> laravel::Result<()> {
-    User::factory()
-        .state(|user, _| user.api_token(ApiTokens::hash("secret")))
-        .create()
-        .await?;
+    let user = User::factory().create().await?;
+    let token = PersonalAccessToken::create(&user, "phone").await?;
 
     app.get("/api/v1/orders")
-        .token("secret")
+        .token(token.plain_text())
         .await
         .assert_ok()
         .assert_json_path("total", 0);
