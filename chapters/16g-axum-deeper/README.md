@@ -27,6 +27,7 @@ Run the commands from the repository root.
 | [`11-uploads`](examples/11-uploads.rs) | File uploads: Multipart, DefaultBodyLimit::max, streaming to disk, safe file names | `cargo run -p ch16g-axum-deeper --example 11-uploads` |
 | [`12-realtime`](examples/12-realtime.rs) | Real time: broadcast channel + SSE (/events) + WebSocket (/ws), with a graceful shutdown that ends the streams | `cargo run -p ch16g-axum-deeper --example 12-realtime` |
 | [`13-extractors`](examples/13-extractors.rs) | Extractors, deeper: AppPath/AppJson with JSON rejections, ApiVersion, Option and Result, Extension | `cargo run -p ch16g-axum-deeper --example 13-extractors` |
+| [`14-sqlx-store`](examples/14-sqlx-store.rs) | The ready Postgres store, `tower-sessions-sqlx-store` 0.16: sessions survive a restart | `cargo run -p ch16g-axum-deeper --example 14-sqlx-store` |
 
 ## Solutions to the “Try it” exercises
 
@@ -60,7 +61,7 @@ rm chapters/16g-axum-deeper/examples/zz-broken.rs
 
 | File | What it shows | Expected error |
 |---|---|---|
-| [`01-tower-error-without-handle-error.rs`](broken/01-tower-error-without-handle-error.rs) | tower's own `TimeoutLayer` straight into `Router::layer`: it returns errors, axum wants `Infallible` | the trait bound `Infallible: From<Box<(dyn std::error::Error + Send + Sync + 'static)>>` is not satisfied |
+| [`01-tower-error-without-handle-error.rs`](broken/01-tower-error-without-handle-error.rs) | tower's own `TimeoutLayer` straight into `Router::layer`: it returns errors, axum wants none | the trait bound `!: From<Box<(dyn std::error::Error + Send + Sync + 'static)>>` is not satisfied |
 | [`02-tower-rate-limit-not-clone.rs`](broken/02-tower-rate-limit-not-clone.rs) | tower's `RateLimit` is not `Clone`, and axum clones services for every request | the trait `Clone` is not implemented for `HandleError<RateLimit<Route>, ...>` |
 | [`03-option-query.rs`](broken/03-option-query.rs) | `Option<Query<T>>`: in axum 0.8 `Query` does not implement `OptionalFromRequestParts` | the trait bound `std::option::Option<Query<Filter>>: FromRequest<(), _>` is not satisfied |
 | [`04-ws-text-from-string.rs`](broken/04-ws-text-from-string.rs) | axum 0.8 WebSocket: `Message::Text` holds `Utf8Bytes`, not `String` | error[E0308]: mismatched types ... expected `Utf8Bytes`, found `String` |

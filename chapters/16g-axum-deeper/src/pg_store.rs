@@ -1,8 +1,8 @@
 //! A Postgres session store for tower-sessions 0.15 on sqlx 0.9.
 //!
-//! `tower-sessions-sqlx-store` 0.15 still depends on sqlx 0.8 and tower-sessions-core 0.14,
-//! so it does not plug into tower-sessions 0.15 + sqlx 0.9. The trait is small enough to
-//! implement by hand: four methods.
+//! `tower-sessions-sqlx-store` 0.16 does the same job for tower-sessions 0.15 and sqlx 0.9, see
+//! examples/14-sqlx-store.rs. This one shows how small the trait is: four methods, with a table
+//! of your own.
 
 use async_trait::async_trait;
 use sqlx::PgPool;

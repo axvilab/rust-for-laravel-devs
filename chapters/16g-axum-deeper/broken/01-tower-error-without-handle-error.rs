@@ -1,8 +1,8 @@
-//! tower's own `TimeoutLayer` straight into `Router::layer`: it returns errors, axum wants `Infallible`
+//! tower's own `TimeoutLayer` straight into `Router::layer`: it returns errors, axum wants none
 //!
 //! DOES NOT COMPILE — on purpose.
-//! Expected error: the trait bound `Infallible: From<Box<(dyn std::error::Error + Send + Sync + 'static)>>` is not satisfied
-//! (newer compilers write `Infallible` as `!`, the never type it stands for)
+//! Expected error: the trait bound `!: From<Box<(dyn std::error::Error + Send + Sync + 'static)>>` is not satisfied
+//! (`!` is the never type; before Rust 1.100 the compiler called it `Infallible`)
 //! Fix: put `HandleErrorLayer` in front of it — see src/limits.rs (`overload_router`),
 //! or use tower-http's `TimeoutLayer`, which answers with a status code itself.
 // expected-error: From<Box<(dyn std::error::Error + Send + Sync + 'static)>>` is not satisfied
