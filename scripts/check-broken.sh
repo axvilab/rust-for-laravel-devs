@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# Checks that every chapters/*/broken/*.rs really does NOT compile,
+# Checks that every chapters/*/broken/*.rs and orders-laravel/broken/*.rs really does NOT compile,
 # and that the error is exactly the one promised by its `// expected-error: ...` line.
 #
 #   ./scripts/check-broken.sh            # all chapters
 #   ./scripts/check-broken.sh 08         # only chapters/08-*
+#   ./scripts/check-broken.sh laravel    # only orders-laravel (needs Rust 1.99)
 #
 # Files with a `// check-with: cargo` line need the chapter crate's dependencies (axum, tower...):
 # they are copied into that crate's examples/ for a moment and built with `cargo build --example`.
@@ -19,7 +20,7 @@ trap 'rm -rf "$tmp"; [ -n "$probe" ] && rm -f "$probe"' EXIT
 
 fail=0
 count=0
-for f in chapters/${filter}*/broken/*.rs; do
+for f in chapters/${filter}*/broken/*.rs orders-"${filter}"*/broken/*.rs; do
     [ -e "$f" ] || continue
     count=$((count + 1))
     expected="$(sed -n 's|^// expected-error: ||p' "$f" | head -1)"
@@ -30,10 +31,9 @@ for f in chapters/${filter}*/broken/*.rs; do
     fi
     if grep -q '^// check-with: cargo' "$f"; then
         crate_dir="$(dirname "$(dirname "$f")")"
-        pkg="$(sed -n 's|^name = "\(.*\)"|\1|p' "$crate_dir/Cargo.toml" | head -1)"
         probe="$crate_dir/examples/zz-broken-probe.rs"
         cp "$f" "$probe"
-        out="$(cargo build --quiet -p "$pkg" --example zz-broken-probe 2>&1)"
+        out="$(cargo build --quiet --manifest-path "$crate_dir/Cargo.toml" --example zz-broken-probe 2>&1)"
         status=$?
         rm -f "$probe"
         probe=""
