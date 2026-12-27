@@ -20,6 +20,7 @@ members = [
     "chapters/16-async",
     "chapters/16g-axum-deeper",
     "chapters/17-tests",
+    "chapters/18-compiler-errors",
 ]
 
 [workspace.package]
