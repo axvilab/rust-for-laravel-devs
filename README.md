@@ -13,7 +13,7 @@ Cargo.toml            Cargo workspace: orders-api and one crate per chapter
 chapters/NN-*/        a chapter crate: examples/ (runnable), broken/ (intentionally does not compile)
                       16g-axum-deeper also has src/ (one module per topic) and tests/
 orders-api/           the end-to-end project: an orders microservice (chapters 16b–16f)
-orders-laravel/       two actions of the same service on Laravel Rust (chapter 24)
+orders-laravel/       two actions of the same service on Laravel Rust (chapter 25)
 scripts/              check.sh — all checks in Docker; check-broken.sh — verifies broken/;
                       gen-chapter-readmes.py — chapter READMEs
 .github/workflows/    CI: fmt, clippy -D warnings, tests with Postgres, broken/, release build, audit, docker
